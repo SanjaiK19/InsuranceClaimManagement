@@ -23,6 +23,7 @@
     <Folder Include="DTOs\" />
     <Folder Include="Authorization\" />
     <Folder Include="Middleware\" />
+    <Folder Include="Documentation\" />
     <Folder Include="Services\Interfaces\" />
     <Folder Include="ViewModels\" />
   </ItemGroup>
