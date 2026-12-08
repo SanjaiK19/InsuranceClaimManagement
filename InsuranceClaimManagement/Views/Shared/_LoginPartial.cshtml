@@ -1,94 +1,139 @@
-﻿@* @using Microsoft.AspNetCore.Identity
-@inject SignInManager<IdentityUser> SignInManager
-@inject UserManager<IdentityUser> UserManager
-
-<ul class="navbar-nav">
-@if (SignInManager.IsSignedIn(User))
-{
-    <li class="nav-item">
-        <a  class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">Hello @User.Identity?.Name!</a>
-    </li>
-    <li class="nav-item">
-        <form  class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
-            <button  type="submit" class="nav-link btn btn-link text-dark">Logout</button>
-        </form>
-    </li>
-}
-else
-{
-    <li class="nav-item">
-        <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Register">Register</a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Login">Login</a>
-    </li>
-}
-</ul> *@
-
-@using Microsoft.AspNetCore.Identity
+﻿@using Microsoft.AspNetCore.Identity
 @using InsuranceClaimManagement.Models
+@using InsuranceClaimManagement.Constants
 
 @inject SignInManager<ApplicationUser> SignInManager
-@inject UserManager<ApplicationUser> UserManager
 
 <ul class="navbar-nav">
 
     @if (SignInManager.IsSignedIn(User))
     {
         <li class="nav-item">
-            <a class="nav-link text-dark"
-               asp-area="Identity"
-               asp-page="/Account/Manage/Index">
-
-                Hello @User.Identity?.Name!
-
-            </a>
+            <span class="nav-link text-dark">
+                Hello, @User.Identity?.Name
+            </span>
         </li>
 
         <li class="nav-item">
+            <a asp-controller="Dashboard"
+               asp-action="Index"
+               class="nav-link text-dark">
+                Dashboard
+            </a>
+        </li>
 
-            <form class="form-inline"
-                  asp-area="Identity"
-                  asp-page="/Account/Logout"
-                  asp-route-returnUrl="@Url.Action(
-                                        "Index", "Home", new { area = "" })"
-              method="post">
+        @if (User.IsInRole(RolesNames.Admin))
+        {
+            <li class="nav-item">
+                <a asp-controller="Users"
+                   asp-action="Index"
+                   class="nav-link text-dark">
+                    Users
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a asp-controller="PolicyTypes"
+                   asp-action="Index"
+                   class="nav-link text-dark">
+                    Policy Types
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a asp-controller="Policies"
+                   asp-action="Index"
+                   class="nav-link text-dark">
+                    Policies
+                </a>
+            </li>
+
+            <li class="nav-item">
+
+                <a asp-controller="Claims"
+                   asp-action="Index"
+                   class="nav-link text-dark">
+
+                    Claims
+
+                </a>
+
+            </li>
+            <li class="nav-item">
+
+                <a class="nav-link text-dark"
+                   asp-controller="Reports"
+                   asp-action="Index">
+
+                    Reports
+
+                </a>
+
+            </li>
+        }
+
+        @if (User.IsInRole(RolesNames.Policyholder))
+        {
+            <li class="nav-item">
+                <a asp-controller="Policies"
+                   asp-action="MyPolicies"
+                   class="nav-link text-dark">
+                    My Policies
+                </a>
+            </li>
+
+            <li class="nav-item">
+
+                <a asp-controller="Claims"
+                   asp-action="Index"
+                   class="nav-link text-dark">
+
+                    My Claims
+
+                </a>
+
+            </li>
+
+            @if (User.IsInRole(RolesNames.Reviewer))
+            {
+                <li class="nav-item">
+
+                    <a asp-controller="Reviews"
+                       asp-action="Index"
+                       class="nav-link text-dark">
+
+                        Assigned Claims
+
+                    </a>
+
+                </li>
+            }
+        }
+
+        <li class="nav-item">
+
+            <form asp-controller="Account"
+                  asp-action="Logout"
+                  asp-antiforgery="true"
+                  method="post">
 
                 <button type="submit"
-                        class="nav-link btn btn-link text-dark">
-
+                        class="nav-link btn btn-link text-danger">
                     Logout
-
                 </button>
 
             </form>
 
         </li>
-        }
+    }
     else
     {
         <li class="nav-item">
-
-            <a class="nav-link text-dark"
-               asp-area="Identity"
-               asp-page="/Account/Register">
-
-                Register
-
-            </a>
-
-        </li>
-
-        <li class="nav-item">
-
-            <a class="nav-link text-dark"
-               asp-area="Identity"
-               asp-page="/Account/Login">
-
+            <a asp-controller="Account"
+               asp-action="Login"
+               class="nav-link text-dark">
                 Login
-
             </a>
-
         </li>
     }
 
