@@ -13,7 +13,7 @@ using System.Security.Claims;
 using ClaimEntity =
     InsuranceClaimManagement.Models.Claim;
 
-namespace InsuranceClaimManagementSystem.Services
+namespace InsuranceClaimManagement.Services
 {
     public class ReviewService : IReviewService
     {

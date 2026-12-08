@@ -1,9 +1,13 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.37906.3 d17.14
+VisualStudioVersion = 17.14.37906.3
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InsuranceClaimManagement", "InsuranceClaimManagement\InsuranceClaimManagement.csproj", "{7BD256ED-3F83-4D1B-B6C1-ACED2E288C80}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InsuranceClaimManagement.API", "InsuranceClaimManagementSystem.API\InsuranceClaimManagement.API.csproj", "{573BB59C-F680-4F9C-A4CF-6AC21F5DAB44}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InsuranceClaimManagement.Core", "InsuranceClaimManagementSystem.Core\InsuranceClaimManagement.Core.csproj", "{EEB014E7-2E39-4D08-AC4E-B22452D1AA6B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +19,14 @@ Global
 		{7BD256ED-3F83-4D1B-B6C1-ACED2E288C80}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7BD256ED-3F83-4D1B-B6C1-ACED2E288C80}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7BD256ED-3F83-4D1B-B6C1-ACED2E288C80}.Release|Any CPU.Build.0 = Release|Any CPU
+		{573BB59C-F680-4F9C-A4CF-6AC21F5DAB44}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{573BB59C-F680-4F9C-A4CF-6AC21F5DAB44}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{573BB59C-F680-4F9C-A4CF-6AC21F5DAB44}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{573BB59C-F680-4F9C-A4CF-6AC21F5DAB44}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EEB014E7-2E39-4D08-AC4E-B22452D1AA6B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EEB014E7-2E39-4D08-AC4E-B22452D1AA6B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EEB014E7-2E39-4D08-AC4E-B22452D1AA6B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EEB014E7-2E39-4D08-AC4E-B22452D1AA6B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

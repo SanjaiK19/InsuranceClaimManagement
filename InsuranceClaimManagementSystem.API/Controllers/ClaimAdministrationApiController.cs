@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace InsuranceClaimManagementSystem.Controllers.Api
+namespace InsuranceClaimManagement.Controllers.Api
 {
     [ApiController]
     [Route("api/claim-administration")]

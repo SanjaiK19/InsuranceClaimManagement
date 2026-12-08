@@ -3,12 +3,12 @@ using InsuranceClaimManagement.Data;
 using InsuranceClaimManagement.Models;
 using InsuranceClaimManagement.Services;
 using InsuranceClaimManagement.Services.Interfaces;
-using InsuranceClaimManagementSystem.Services;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.OpenApi.Models;
+
+using InsuranceClaimManagement;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,13 +17,13 @@ var builder = WebApplication.CreateBuilder(args);
 // 1. Database Configuration
 // ==========================================
 
-var connectionString = builder.Configuration
-    .GetConnectionString("DefaultConnection")
-    ?? throw new InvalidOperationException(
-        "DefaultConnection not found.");
+//var connectionString = builder.Configuration
+//    .GetConnectionString("DefaultConnection")
+//    ?? throw new InvalidOperationException(
+//        "DefaultConnection not found.");
 
-builder.Services.AddDbContext<ApplicationDbContext>(
-    options => options.UseSqlServer(connectionString));
+//builder.Services.AddDbContext<ApplicationDbContext>(
+//    options => options.UseSqlServer(connectionString));
 
 
 // ==========================================
@@ -154,79 +154,79 @@ builder.Services.AddAuthorization(options =>
 
 builder.Services.AddControllersWithViews();
 
-
+builder.Services.AddClaimSphereServices(builder.Configuration);
 // ==========================================
 // 6. JWT and Swagger
 // ==========================================
 
-// JWT Bearer and Swagger will be added in Step 5.
-builder.Services.AddProjectJwtAuthentication(
-    builder.Environment);
+//// JWT Bearer and Swagger will be added in Step 5.
+//builder.Services.AddProjectJwtAuthentication(
+//    builder.Environment);
 
 
 // ==========================================
 // 7. Swagger / OpenAPI Configuration
 // ==========================================
 
-builder.Services.AddEndpointsApiExplorer();
+//builder.Services.AddEndpointsApiExplorer();
 
-builder.Services.AddSwaggerGen(options =>
-{
-    options.SwaggerDoc("v1", new OpenApiInfo
-    {
-        Title = "ClaimSphere Insurance API",
-        Version = "v1",
-        Description =
-            "REST API for Insurance Claim Management System"
-    });
+//builder.Services.AddSwaggerGen(options =>
+//{
+//    options.SwaggerDoc("v1", new OpenApiInfo
+//    {
+//        Title = "ClaimSphere Insurance API",
+//        Version = "v1",
+//        Description =
+//            "REST API for Insurance Claim Management System"
+//    });
 
-    // Include only REST API endpoints in Swagger.
+//    // Include only REST API endpoints in Swagger.
 
-    options.DocInclusionPredicate(
-        (documentName, apiDescription) =>
-            apiDescription.RelativePath?
-                .StartsWith(
-                    "api/",
-                    StringComparison.OrdinalIgnoreCase)
-            == true);
+//    options.DocInclusionPredicate(
+//        (documentName, apiDescription) =>
+//            apiDescription.RelativePath?
+//                .StartsWith(
+//                    "api/",
+//                    StringComparison.OrdinalIgnoreCase)
+//            == true);
 
-    // Configure JWT Bearer authentication.
+//    // Configure JWT Bearer authentication.
 
-    options.AddSecurityDefinition(
-        "Bearer",
-        new OpenApiSecurityScheme
-        {
-            Name = "Authorization",
+//    options.AddSecurityDefinition(
+//        "Bearer",
+//        new OpenApiSecurityScheme
+//        {
+//            Name = "Authorization",
 
-            Type = SecuritySchemeType.Http,
+//            Type = SecuritySchemeType.Http,
 
-            Scheme = "bearer",
+//            Scheme = "bearer",
 
-            BearerFormat = "JWT",
+//            BearerFormat = "JWT",
 
-            In = ParameterLocation.Header,
+//            In = ParameterLocation.Header,
 
-            Description =
-                "Enter your JWT access token. " +
-                "Do not include the Bearer prefix."
-        });
+//            Description =
+//                "Enter your JWT access token. " +
+//                "Do not include the Bearer prefix."
+//        });
 
-    options.AddSecurityRequirement(
-        new OpenApiSecurityRequirement
-        {
-            {
-                new OpenApiSecurityScheme
-                {
-                    Reference = new OpenApiReference
-                    {
-                        Type = ReferenceType.SecurityScheme,
-                        Id = "Bearer"
-                    }
-                },
-                Array.Empty<string>()
-            }
-        });
-});
+//    options.AddSecurityRequirement(
+//        new OpenApiSecurityRequirement
+//        {
+//            {
+//                new OpenApiSecurityScheme
+//                {
+//                    Reference = new OpenApiReference
+//                    {
+//                        Type = ReferenceType.SecurityScheme,
+//                        Id = "Bearer"
+//                    }
+//                },
+//                Array.Empty<string>()
+//            }
+//        });
+//}); 
 
 // ==========================================
 // Business Service Dependency Injection
@@ -260,49 +260,26 @@ builder.Services.AddScoped<
 
 var app = builder.Build();
 
-
 // ==========================================
 // 9. Seed Roles and Initial Accounts
 // ==========================================
-
 using (var scope = app.Services.CreateScope())
 {
     await DbInitializer.SeedAsync(
         scope.ServiceProvider);
 }
-
-
 // ==========================================
 // 10. Exception Handling
 // ==========================================
 
-if (app.Environment.IsDevelopment())
+app.UseExceptionHandler("/Errors/Unexpected");
+
+app.UseStatusCodePagesWithReExecute(
+    "/Errors/Status/{0}");
+
+if (!app.Environment.IsDevelopment())
 {
-    app.UseSwagger();
-
-    app.UseSwaggerUI(options =>
-    {
-        options.SwaggerEndpoint(
-            "/swagger/v1/swagger.json",
-            "ClaimSphere API v1");
-
-        options.RoutePrefix = "swagger";
-
-        options.DocumentTitle =
-            "ClaimSphere API Documentation";
-    });
-}
-else
-{
-    app.UseExceptionHandler("/Errors/Unexpected");
-
-    app.UseStatusCodePagesWithReExecute(
-        "/Errors/Status/{0}");
-
-    if (!app.Environment.IsDevelopment())
-    {
-        app.UseHsts();
-    }
+    app.UseHsts();
 }
 
 // ==========================================

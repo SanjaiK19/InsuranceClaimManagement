@@ -14,7 +14,7 @@ using System.Text.Json;
 using ClaimEntity =
     InsuranceClaimManagement.Models.Claim;
 
-namespace InsuranceClaimManagementSystem.Services
+namespace InsuranceClaimManagement.Services
 {
     public class ClaimService : IClaimService
     {

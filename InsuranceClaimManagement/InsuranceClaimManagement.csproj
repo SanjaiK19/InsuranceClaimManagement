@@ -26,4 +26,8 @@
     <Folder Include="Documentation\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\InsuranceClaimManagementSystem.Core\InsuranceClaimManagement.Core.csproj" />
+  </ItemGroup>
+
 </Project>
