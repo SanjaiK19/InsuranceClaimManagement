@@ -1,8 +1,12 @@
 using Microsoft.AspNetCore.DataProtection;
-using InsuranceClaimManagement.ApiClients;
-using InsuranceClaimManagement.Services.Interfaces;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
+
+
+using InsuranceClaimManagement.ApiClients;
+using InsuranceClaimManagement.Services.Interfaces;
+
+
 
 var builder = WebApplication.CreateBuilder(args);
 var baseUrl = builder.Configuration["ApiSettings:BaseUrl"];

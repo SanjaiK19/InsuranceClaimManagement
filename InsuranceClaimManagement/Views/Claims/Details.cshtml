@@ -192,8 +192,16 @@
                 <dt class="col-md-3">Submission ID</dt>
 
                 <dd class="col-md-9 text-break">
-                    @(Model.LatestSubmissionId?.ToString()
-                                        ?? "Not generated")
+                    @if (Model.LatestSubmissionId is Guid submissionId)
+                    {
+                        <span title="@submissionId.ToString()">
+                            SUB-@submissionId.ToString("N").Substring(0, 8).ToUpperInvariant()
+                        </span>
+                    }
+                    else
+                    {
+                        @:Not generated
+                    }
                 </dd>
 
             </dl>
@@ -345,6 +353,22 @@
 
             @foreach (var history in Model.StatusHistory)
             {
+                var historyRemarks = history.Remarks;
+                if (historyRemarks != null &&
+                    (historyRemarks.StartsWith("Reviewer assigned: ", StringComparison.Ordinal) ||
+                     historyRemarks.StartsWith("Reviewer reassigned: ", StringComparison.Ordinal)))
+                {
+                    var idStart = historyRemarks.LastIndexOf('(');
+                    var idEnd = historyRemarks.LastIndexOf(')');
+                    if (idStart >= 0 && idEnd > idStart &&
+                        Guid.TryParse(historyRemarks.Substring(idStart + 1, idEnd - idStart - 1), out var reviewerId))
+                    {
+                        historyRemarks = historyRemarks.Substring(0, idStart + 1) +
+                            $"REV-{reviewerId.ToString("N").Substring(0, 8).ToUpperInvariant()}" +
+                            historyRemarks.Substring(idEnd);
+                    }
+                }
+
                 <div class="border-start border-primary
                                 border-3 ps-3 pb-3 mb-2">
 
@@ -357,7 +381,7 @@
                     </small>
 
                     <p class="mb-0 mt-1">
-                        @history.Remarks
+                        @historyRemarks
                     </p>
 
                 </div>

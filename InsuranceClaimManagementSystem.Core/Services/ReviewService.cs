@@ -114,6 +114,8 @@ namespace InsuranceClaimManagement.Services
                 }
 
                 var previousStatus = claim.Status;
+                var reviewerReference =
+                    $"REV-{reviewer.Id.Replace("-", string.Empty).Substring(0, 8).ToUpperInvariant()}";
 
                 claim.AssignedReviewerId = reviewer.Id;
 
@@ -125,8 +127,8 @@ namespace InsuranceClaimManagement.Services
                     ClaimStatus.UnderReview,
                     admin.Id,
                     previousStatus == ClaimStatus.PendingReview
-                        ? $"Reviewer assigned: {reviewer.FullName} ({reviewer.Id})."
-                        : $"Reviewer reassigned: {reviewer.FullName} ({reviewer.Id}).");
+                        ? $"Reviewer assigned: {reviewer.FullName} ({reviewerReference})."
+                        : $"Reviewer reassigned: {reviewer.FullName} ({reviewerReference}).");
 
                 Touch(claim);
 

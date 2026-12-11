@@ -6,8 +6,17 @@ using InsuranceClaimManagement.Models;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.OpenApi.Models;
+using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Host.UseSerilog((context, services, configuration) =>
+{
+    configuration
+        .ReadFrom.Configuration(context.Configuration)
+        .ReadFrom.Services(services)
+        .Enrich.FromLogContext()
+        .WriteTo.Console();
+});
 
 if (!builder.Environment.IsDevelopment() &&
     !string.Equals(builder.Configuration["Storage:Provider"], "AzureBlob", StringComparison.OrdinalIgnoreCase))
@@ -132,6 +141,7 @@ if (builder.Configuration.GetValue<bool>("BootstrapAdmin:SeedOnStartup"))
 app.UseExceptionHandler();
 
 app.UseStatusCodePages();
+app.UseSerilogRequestLogging();
 
 if (app.Environment.IsDevelopment())
 {

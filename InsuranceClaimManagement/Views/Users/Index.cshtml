@@ -1,7 +1,11 @@
 ﻿@model IEnumerable<InsuranceClaimManagement.DTOs.UserDto>
+@using InsuranceClaimManagement.Constants
 
 @{
     ViewData["Title"] = "User Management";
+    var users = Model.ToList();
+    var reviewers = users.Where(user => user.Roles.Contains(RolesNames.Reviewer)).ToList();
+    var policyholders = users.Where(user => user.Roles.Contains(RolesNames.Policyholder)).ToList();
 }
 
 <div class="container py-4">
@@ -78,131 +82,19 @@
     </form>
 
 
-    <div class="card shadow-sm border-0">
+    <section class="mb-4" aria-labelledby="reviewers-heading">
+        <h3 id="reviewers-heading" class="h4 mb-3">
+            Reviewers <span class="badge bg-secondary">@reviewers.Count</span>
+        </h3>
+        <partial name="_UserTable" model="reviewers" />
+    </section>
 
-        <div class="card-body">
-
-            <div class="table-responsive">
-
-                <table class="table table-hover align-middle">
-
-                    <thead class="table-light">
-
-                        <tr>
-                            <th>Full Name</th>
-                            <th>Email</th>
-                            <th>Role</th>
-                            <th>Status</th>
-                            <th>Actions</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                        @foreach (var user in Model)
-                        {
-                            <tr>
-
-                                <td class="fw-semibold">
-                                    @user.FullName
-                                </td>
-
-                                <td>@user.Email</td>
-
-                                <td>
-                                    @foreach (var role in user.Roles)
-                                    {
-                                        <span class="badge bg-primary">
-                                            @role
-                                        </span>
-                                    }
-                                </td>
-
-                                <td>
-                                    @if (user.IsActive)
-                                    {
-                                        <span class="badge bg-success">
-                                            Active
-                                        </span>
-                                    }
-                                    else
-                                    {
-                                        <span class="badge bg-danger">
-                                            Inactive
-                                        </span>
-                                    }
-                                </td>
-
-                                <td>
-
-                                    <a asp-action="Details"
-                                       asp-route-id="@user.Id"
-                                       class="btn btn-sm btn-outline-primary">
-                                        Details
-                                    </a>
-
-                                    @if (user.CanManage)
-                                    {
-                                        <a asp-action="Edit"
-                                           asp-route-id="@user.Id"
-                                           class="btn btn-sm btn-outline-secondary">
-                                            Edit
-                                        </a>
-
-                                        <form asp-action="SetStatus"
-                                              asp-route-id="@user.Id"
-                                              asp-antiforgery="true"
-                                              method="post"
-                                              class="d-inline">
-
-                                            <input type="hidden"
-                                                   name="isActive"
-                                                   value="@(user.IsActive ? "false" : "true")" />
-
-                                            <button type="submit"
-                                                    class="btn btn-sm @(user.IsActive ? "btn-outline-danger" : "btn-outline-success")"
-                                                    onclick="return confirm('Change this account status?');">
-
-                                                @(user.IsActive
-                                                                                        ? "Deactivate"
-                                                                                        : "Activate")
-
-                                    </button>
-
-                                        </form>
-                                                                }
-                                    else
-                                    {
-                                        <small class="text-muted">
-                                            Protected
-                                        </small>
-                                    }
-
-                                </td>
-
-                            </tr>
-                        }
-
-                        @if (!Model.Any())
-                        {
-                            <tr>
-                                <td colspan="5"
-                                    class="text-center text-muted py-4">
-                                    No user accounts found.
-                                </td>
-                            </tr>
-                        }
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </div>
-
-    </div>
+    <section class="mb-4" aria-labelledby="policyholders-heading">
+        <h3 id="policyholders-heading" class="h4 mb-3">
+            Policyholders <span class="badge bg-secondary">@policyholders.Count</span>
+        </h3>
+        <partial name="_UserTable" model="policyholders" />
+    </section>
 
     <a asp-controller="Admin"
        asp-action="Index"
