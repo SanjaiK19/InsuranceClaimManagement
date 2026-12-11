@@ -14,7 +14,7 @@ var host = new HostBuilder().ConfigureFunctionsWorkerDefaults()
             .ReadFrom.Services(services)
             .Enrich.FromLogContext()
             .WriteTo.Console();
-    })
+    }) 
     .ConfigureServices((context, services) =>
     {
         var connection = context.Configuration.GetConnectionString("DefaultConnection")
